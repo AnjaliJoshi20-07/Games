@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon Arcade – Tic Tac Toe &amp; Word Jumble</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#/">NEON<span>ARCADE</span></a>
+    <a class="neon-btn sm" id="backBtn" href="#/" hidden>← Menu</a>
+  </header>
+
+  <main>
+    <section id="menu" class="view">
+      <p class="eyebrow">Pick your game</p>
+      <h1 class="hero">Play bright. <em>Think fast.</em></h1>
+      <div class="cards">
+        <a class="game-card" style="--c:var(--cyan)" href="#/tictactoe">
+          <div class="icon"><span class="x">X</span><span class="o">O</span></div>
+          <h2>Tic Tac Toe</h2>
+          <p>Take on an unbeatable AI or challenge a friend on the same screen.</p>
+          <span class="neon-btn">Play</span>
+        </a>
+        <a class="game-card" style="--c:var(--pink)" href="#/words">
+          <div class="icon">A<span>B</span>C</div>
+          <h2>Word Jumble</h2>
+          <p>Unscramble the letters before the clock runs out. Build streaks, beat your best.</p>
+          <span class="neon-btn" style="--c:var(--pink)">Play</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="ttt" class="view" hidden>
+      <h1 class="title">Tic Tac Toe</h1>
+      <div class="seg" id="tMode" role="group" aria-label="Game mode">
+        <button class="neon-btn" data-mode="cpu">vs Computer</button>
+        <button class="neon-btn" data-mode="pvp">2 Players</button>
+      </div>
+      <div class="seg" id="tLevel" role="group" aria-label="Difficulty">
+        <button class="neon-btn" data-lvl="hard">Unbeatable</button>
+        <button class="neon-btn" data-lvl="easy">Easy</button>
+      </div>
+      <div class="score">
+        <div class="x"><span id="lX">X</span><b id="sX">0</b></div>
+        <div><span>Draws</span><b id="sD">0</b></div>
+        <div class="o"><span id="lO">O</span><b id="sO">0</b></div>
+      </div>
+      <p class="status" id="tStatus" aria-live="polite"></p>
+      <div class="board" id="board"></div>
+      <div class="actions">
+        <button class="neon-btn" id="tNew">New round</button>
+        <button class="neon-btn" id="tReset" style="--c:var(--pink)">Reset scores</button>
+      </div>
+    </section>
+
+    <section id="words" class="view" hidden>
+      <h1 class="title">Word Jumble</h1>
+      <div class="seg" id="wCats" role="group" aria-label="Category"></div>
+      <div class="score">
+        <div><span>Score</span><b id="wScore">0</b></div>
+        <div><span>Streak</span><b id="wStreak">0</b></div>
+        <div><span>Best</span><b id="wBest">0</b></div>
+      </div>
+      <div class="timer" id="wTimer"><i id="wBar"></i></div>
+      <p class="status" id="wStatus" aria-live="polite"></p>
+      <div class="slots" id="slots"></div>
+      <div class="tiles" id="tiles"></div>
+      <p class="hint-text">Tap letters or type on your keyboard. Backspace removes a letter.</p>
+      <div class="actions">
+        <button class="neon-btn" id="wHint" style="--c:var(--lime)">Hint −3</button>
+        <button class="neon-btn" id="wShuffle">Shuffle</button>
+        <button class="neon-btn" id="wClear" style="--c:var(--violet)">Clear</button>
+        <button class="neon-btn" id="wSkip" style="--c:var(--pink)">Skip</button>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
